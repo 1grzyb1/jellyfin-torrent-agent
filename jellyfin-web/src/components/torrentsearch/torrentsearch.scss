@@ -1,0 +1,806 @@
+// "Pobierz z Claude" on the home tab. Colours are mixed from currentColor so the section works in
+// every Jellyfin theme; the accent is the Jellyfin logo gradient.
+
+$ts-purple: #aa5cc3;
+$ts-blue: #00a4dc;
+$ts-gradient: linear-gradient(120deg, $ts-purple, $ts-blue);
+$ts-ok: #3ecf8e;
+$ts-warn: #f5a623;
+$ts-bad: #ff6b6b;
+$ts-radius: 0.9em;
+
+@function ts-tint($amount) {
+    @return color-mix(in srgb, currentColor $amount, transparent);
+}
+
+.ts {
+    margin-bottom: 2em;
+}
+
+// ---- hero: title, status and the search pill ----
+
+.ts-hero {
+    max-width: 56em;
+}
+
+.ts-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-bottom: 0.7em;
+}
+
+.ts-title.sectionTitle {
+    margin: 0;
+}
+
+.ts-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.25em 0.75em 0.25em 0.6em;
+    border-radius: 100em;
+    background: ts-tint(7%);
+    font-size: 0.8em;
+    opacity: 0.85;
+    white-space: nowrap;
+}
+
+.ts-status-dot {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: $ts-ok;
+    box-shadow: 0 0 0 0 rgba($ts-ok, 0.6);
+    animation: ts-pulse 2.4s ease-out infinite;
+}
+
+.ts-status--off .ts-status-dot {
+    background: $ts-warn;
+    animation: none;
+}
+
+.ts-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.35em 0.35em 0.35em 1.1em;
+    border-radius: 100em;
+    background: ts-tint(7%);
+    box-shadow: inset 0 0 0 1px ts-tint(12%);
+    transition: box-shadow 0.2s, background 0.2s;
+
+    &:focus-within {
+        background: ts-tint(9%);
+        box-shadow: inset 0 0 0 1px rgba($ts-blue, 0.7), 0 0 0 4px rgba($ts-blue, 0.15);
+    }
+}
+
+.ts-search-icon {
+    flex: none;
+    font-size: 1.45em;
+    background: $ts-gradient;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ts-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8em 0.8em;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1em;
+
+    &::placeholder {
+        color: inherit;
+        opacity: 0.5;
+    }
+
+    &::-webkit-search-cancel-button {
+        filter: grayscale(1);
+        opacity: 0.6;
+    }
+}
+
+.ts-hint {
+    margin: 0.65em 1.4em 0;
+    font-size: 0.85em;
+    opacity: 0.55;
+    line-height: 1.45;
+}
+
+.ts-message {
+    margin: 0.6em 1.4em 0;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.ts-message--error {
+    color: $ts-bad;
+}
+
+// ---- buttons ----
+
+.ts .ts-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    margin: 0;
+    padding: 0.65em 1.25em;
+    border-radius: 100em;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.15s, filter 0.15s, background 0.15s;
+
+    .material-icons {
+        font-size: 1.2em;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+}
+
+.ts .ts-btn--primary {
+    background: $ts-gradient;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba($ts-blue, 0.25);
+
+    &:hover:not(:disabled),
+    &:focus {
+        filter: brightness(1.12);
+    }
+}
+
+.ts .ts-btn--ghost {
+    background: ts-tint(9%);
+    color: inherit;
+
+    &:hover:not(:disabled),
+    &:focus {
+        background: ts-tint(16%);
+    }
+}
+
+.ts .ts-search-go {
+    flex: none;
+    padding: 0.8em 1.6em;
+}
+
+.ts .ts-iconbtn {
+    margin: 0;
+    opacity: 0.6;
+    transition: opacity 0.15s, background 0.15s;
+
+    &:hover,
+    &:focus,
+    &.ts-iconbtn--on {
+        opacity: 1;
+        background: ts-tint(10%);
+    }
+
+    .material-icons {
+        font-size: 1.25em;
+    }
+}
+
+// ---- chips ----
+
+.ts-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.2em 0.65em;
+    border-radius: 100em;
+    background: ts-tint(9%);
+    font-size: 0.78em;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+
+    .material-icons {
+        font-size: 1.15em;
+    }
+}
+
+.ts-chip--accent {
+    background: $ts-gradient;
+    color: #fff;
+}
+
+.ts-chip--plain {
+    padding: 0;
+    background: none;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+.ts-chip--warn {
+    color: $ts-warn;
+    opacity: 1;
+}
+
+.ts-chip--ok {
+    background: rgba($ts-ok, 0.15);
+    color: $ts-ok;
+}
+
+.ts-chip--bad {
+    background: rgba($ts-bad, 0.13);
+    color: $ts-bad;
+}
+
+.ts-chip--small {
+    margin-left: 0.6em;
+    padding: 0.1em 0.55em;
+    font-size: 0.62em;
+    vertical-align: middle;
+    opacity: 0.8;
+}
+
+// ---- job cards ----
+
+.ts-jobs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    margin-top: 1.4em;
+    max-width: 72em;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.ts-card {
+    position: relative;
+    padding: 1em 1.1em;
+    border-radius: $ts-radius;
+    background: ts-tint(5%);
+    box-shadow: inset 0 0 0 1px ts-tint(8%);
+}
+
+.ts-card--new {
+    animation: ts-appear 0.35s ease-out;
+}
+
+.ts-card--awaiting {
+    box-shadow: inset 0 0 0 1px rgba($ts-blue, 0.45), 0 6px 24px rgba($ts-purple, 0.12);
+}
+
+.ts-card--finished {
+    padding-top: 0.75em;
+    padding-bottom: 0.75em;
+    background: ts-tint(3%);
+}
+
+.ts-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+}
+
+.ts-card-icon {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background: ts-tint(8%);
+
+    .material-icons {
+        font-size: 1.35em;
+        opacity: 0.85;
+    }
+
+    .ts-card--awaiting &,
+    .ts-card--downloading &,
+    .ts-card--starting &,
+    .ts-card--searching &,
+    .ts-card--subtitles & {
+        background: $ts-gradient;
+        color: #fff;
+
+        .material-icons {
+            opacity: 1;
+        }
+    }
+
+    .ts-card--done & {
+        background: rgba($ts-ok, 0.15);
+        color: $ts-ok;
+    }
+
+    .ts-card--error & {
+        background: rgba($ts-bad, 0.14);
+        color: $ts-bad;
+    }
+
+    .ts-card--not_found & {
+        background: rgba($ts-warn, 0.14);
+        color: $ts-warn;
+    }
+
+    .ts-card--compact & {
+        width: 2.2em;
+        height: 2.2em;
+    }
+}
+
+// spinning arc while Claude works
+.ts-card-icon--busy::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: $ts-blue;
+    border-right-color: $ts-purple;
+    animation: ts-spin 1.1s linear infinite;
+}
+
+.ts-card-titles {
+    flex: 1;
+    min-width: 0;
+}
+
+.ts-card-title {
+    font-size: 1.05em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+
+    .ts-card--compact & {
+        font-size: 0.95em;
+        font-weight: 500;
+    }
+}
+
+.ts-card-sub,
+.ts-card-query {
+    margin-top: 0.15em;
+    font-size: 0.85em;
+    opacity: 0.65;
+    overflow-wrap: anywhere;
+}
+
+.ts-card-query {
+    font-size: 0.78em;
+    opacity: 0.45;
+}
+
+.ts-card-sub--error {
+    color: $ts-bad;
+    opacity: 1;
+}
+
+.ts-card-actions {
+    flex: none;
+    display: flex;
+    gap: 0.2em;
+    align-self: flex-start;
+}
+
+.ts-card-body {
+    margin-top: 0.9em;
+    margin-left: 3.5em;
+
+    .ts-card--finished & {
+        margin-top: 0.5em;
+    }
+}
+
+// ---- steps ----
+
+.ts-steps {
+    display: flex;
+    gap: 0;
+    margin: 0.95em 0 0 3.5em;
+    padding: 0;
+    list-style: none;
+    max-width: 34em;
+}
+
+.ts-step {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.45em;
+    font-size: 0.8em;
+    opacity: 0.45;
+    white-space: nowrap;
+
+    // connector line to the next step
+    &:not(:last-child)::after {
+        content: '';
+        flex: 1;
+        height: 2px;
+        margin: 0 0.6em;
+        border-radius: 2px;
+        background: ts-tint(18%);
+    }
+}
+
+.ts-step-mark {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+    border-radius: 50%;
+    background: ts-tint(12%);
+    font-weight: 700;
+    font-size: 0.9em;
+
+    .material-icons {
+        font-size: 1.2em;
+    }
+}
+
+.ts-step--done {
+    opacity: 0.85;
+
+    .ts-step-mark {
+        background: rgba($ts-ok, 0.2);
+        color: $ts-ok;
+    }
+
+    &::after {
+        background: rgba($ts-ok, 0.5) !important;
+    }
+}
+
+.ts-step--active {
+    opacity: 1;
+    font-weight: 600;
+
+    .ts-step-mark {
+        background: $ts-gradient;
+        color: #fff;
+        box-shadow: 0 0 0 4px rgba($ts-blue, 0.18);
+    }
+}
+
+.ts-step--failed {
+    opacity: 1;
+    color: $ts-bad;
+
+    .ts-step-mark {
+        background: rgba($ts-bad, 0.18);
+    }
+}
+
+// ---- progress ----
+
+.ts-progress {
+    position: relative;
+    height: 6px;
+    border-radius: 6px;
+    background: ts-tint(10%);
+    overflow: hidden;
+    max-width: 40em;
+}
+
+.ts-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: $ts-gradient;
+    transition: width 0.8s ease;
+}
+
+// indeterminate shimmer (also over a partly filled bar while it grows)
+.ts-progress--live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-100%);
+    animation: ts-shimmer 1.6s ease-in-out infinite;
+}
+
+.ts-card-body > .ts-progress:only-child {
+    max-width: 18em;
+    height: 4px;
+}
+
+.ts-dl-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6em;
+    margin-top: 0.5em;
+    font-size: 0.85em;
+
+    > span {
+        opacity: 0.65;
+    }
+
+    .ts-card--compact & {
+        margin-top: 0.35em;
+        font-size: 0.78em;
+    }
+}
+
+.ts-dl-pct {
+    font-size: 1.25em;
+    font-variant-numeric: tabular-nums;
+
+    .ts-card--compact & {
+        font-size: 1.05em;
+    }
+}
+
+.ts-card--compact .ts-dl {
+    margin-top: 0.45em;
+}
+
+// ---- candidates ----
+
+.ts-cands {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+    gap: 0.8em;
+}
+
+.ts-cand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    padding: 0.95em 1em;
+    border-radius: 0.75em;
+    background: ts-tint(5%);
+    box-shadow: inset 0 0 0 1px ts-tint(9%);
+    transition: transform 0.15s, box-shadow 0.15s;
+
+    &:hover,
+    &:focus-within {
+        transform: translateY(-2px);
+        box-shadow: inset 0 0 0 1px ts-tint(20%);
+    }
+}
+
+.ts-cand--rec {
+    position: relative;
+    background: linear-gradient(160deg, rgba($ts-purple, 0.14), rgba($ts-blue, 0.08) 60%, transparent), ts-tint(5%);
+    box-shadow: inset 0 0 0 1.5px rgba($ts-blue, 0.6);
+
+    &:hover,
+    &:focus-within {
+        box-shadow: inset 0 0 0 1.5px $ts-blue, 0 8px 22px rgba($ts-blue, 0.15);
+    }
+}
+
+.ts-cand-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+}
+
+.ts-cand-provider {
+    margin-left: auto;
+    align-self: center;
+    font-size: 0.72em;
+    opacity: 0.45;
+    white-space: nowrap;
+}
+
+.ts-cand-film {
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.ts-cand-note {
+    font-size: 0.88em;
+    line-height: 1.45;
+    opacity: 0.8;
+}
+
+.ts-cand-release {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72em;
+    line-height: 1.45;
+    opacity: 0.45;
+    overflow-wrap: anywhere;
+}
+
+.ts-cand-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+    margin-top: auto;
+    padding-top: 0.35em;
+}
+
+.ts-cand-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9em;
+    min-width: 0;
+}
+
+// ---- notes, summary, subtitles, log ----
+
+.ts-note {
+    display: flex;
+    gap: 0.55em;
+    align-items: flex-start;
+    margin-bottom: 0.75em;
+    padding: 0.65em 0.85em;
+    border-radius: 0.6em;
+    background: ts-tint(6%);
+    font-size: 0.88em;
+    line-height: 1.45;
+
+    .material-icons {
+        flex: none;
+        font-size: 1.25em;
+        opacity: 0.8;
+    }
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.ts-note--info .material-icons {
+    color: $ts-blue;
+    opacity: 1;
+}
+
+.ts-note--warn {
+    background: rgba($ts-warn, 0.1);
+
+    .material-icons {
+        color: $ts-warn;
+        opacity: 1;
+    }
+}
+
+.ts-note--error {
+    background: rgba($ts-bad, 0.1);
+
+    .material-icons {
+        color: $ts-bad;
+        opacity: 1;
+    }
+}
+
+.ts-summary {
+    margin: 0 0 0.6em;
+    font-size: 0.9em;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+.ts-subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    margin-bottom: 0.6em;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.ts-log {
+    max-height: 18em;
+    overflow: auto;
+    margin: 0.9em 0 0;
+    padding: 0.85em 1em;
+    border-radius: 0.6em;
+    background: rgba(0, 0, 0, 0.35);
+    color: #d6dde6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75em;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+// ---- downloads without a job ----
+
+.ts-other {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    margin-top: 0.6em;
+}
+
+.ts-subhead {
+    margin: 0;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.ts-card--compact {
+    padding: 0.75em 0.9em;
+}
+
+// ---- small screens ----
+
+.ts {
+    @media (max-width: 40em) {
+        .ts-search-go {
+            padding: 0.75em 1.1em;
+        }
+
+        .ts-card-body,
+        .ts-steps {
+            margin-left: 0;
+        }
+
+        .ts-step-name {
+            display: none;
+        }
+
+        .ts-step--active .ts-step-name {
+            display: inline;
+        }
+
+        .ts-cands {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+// ---- motion ----
+
+@keyframes ts-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ts-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes ts-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba($ts-ok, 0.55);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 0.5em rgba($ts-ok, 0);
+    }
+}
+
+@keyframes ts-appear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ts *,
+    .ts *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
